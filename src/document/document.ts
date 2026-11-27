@@ -53,6 +53,12 @@ export type EntreeDocument = {
      * nombre** (voir `contrat/UTILISATEURS.md` § siren). Imprimé tel quel.
      */
     siren: string | null;
+    /**
+     * Ville du conseiller, d'où l'avis est établi (demande de Tiphaine,
+     * 27/11/2026). `null` ou absente → le lieu de l'agence, `SOCIETE.lieu`.
+     * Voir `lieuEtablissement`.
+     */
+    ville?: string | null;
   };
 };
 
@@ -94,6 +100,25 @@ export function rsacAffichable(siren: string | null | undefined): string | null 
 }
 
 /**
+ * Le lieu, précédé de sa préposition : « à Nantes », « au Conquet »,
+ * « aux Sables-d'Olonne », « à La Roche-Maurice », « à L'Île-d'Yeu ».
+ *
+ * L'article de tête se contracte (`le` → `au`, `les` → `aux`), `la` et `l'`
+ * restent tels quels. Sans ville exploitable, le lieu de l'agence.
+ */
+export function lieuEtablissement(ville: string | null | undefined): string {
+  const nom = ville?.trim().replace(/\s+/g, ' ');
+  if (!nom) return SOCIETE.lieu;
+
+  const contraction = /^(les|le)\s+(.+)$/i.exec(nom);
+  if (contraction) {
+    const [, article, reste] = contraction;
+    return `${article.toLowerCase() === 'les' ? 'aux' : 'au'} ${reste}`;
+  }
+  return `à ${nom}`;
+}
+
+/**
  * Arrondi au millier d'euros le plus proche — 355 626 € → 356 000 €.
  *
  * **Document client uniquement** (demande du client, 15/09/2026) : le chiffre
@@ -108,11 +133,12 @@ export function arrondiMillier(valeur: number | null | undefined): number | null
 
 export function donneesDocument(entree: EntreeDocument): DonneesDocument {
   const rsac = rsacAffichable(entree.conseiller.siren);
+  const lieu = lieuEtablissement(entree.conseiller.ville);
 
   return {
     surTitre: 'DOCUMENT REMIS AU CLIENT',
     titre: 'Avis de valeur',
-    etabliLe: `Établi le ${dateLongue(entree.etabliLe)} ${SOCIETE.lieu}`,
+    etabliLe: `Établi le ${dateLongue(entree.etabliLe)} ${lieu}`,
 
     demandeur: {
       nom: entree.client.nom?.trim() || 'Demandeur non renseigné',
@@ -158,7 +184,7 @@ export function donneesDocument(entree: EntreeDocument): DonneesDocument {
         .filter((v): v is string => Boolean(v)),
     },
 
-    signature: `Fait ${SOCIETE.lieu}, le ${dateCourte(entree.etabliLe)}`,
+    signature: `Fait ${lieu}, le ${dateCourte(entree.etabliLe)}`,
     mentionJuridique: SOCIETE.mentionJuridique,
     ligneLegale: SOCIETE.ligneLegale,
     pagination: 'Page 1 / 1',

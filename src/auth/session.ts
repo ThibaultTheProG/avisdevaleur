@@ -30,6 +30,8 @@ export type Conseiller = {
   telephone: string | null;
   mobile: string | null;
   siren: string | null;
+  /** `utilisateurs.ville`, la ville Apimo : lieu d'établissement du document client. */
+  ville: string | null;
   estAdministrateur: boolean;
 };
 
@@ -123,6 +125,7 @@ export async function conseillerConnecte(): Promise<Conseiller | null> {
     telephone: utilisateur.telephone?.trim() || null,
     mobile: utilisateur.mobile?.trim() || null,
     siren: utilisateur.siren?.trim() || null,
+    ville: utilisateur.ville?.trim() || null,
     estAdministrateur: roleEstAdministrateur(utilisateur.role),
   };
 }

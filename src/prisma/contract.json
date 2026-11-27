@@ -964,6 +964,16 @@
                     "length": 60
                   }
                 }
+              },
+              "ville": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
               }
             },
             "relations": {},
@@ -1001,6 +1011,9 @@
                 },
                 "telephone": {
                   "column": "telephone"
+                },
+                "ville": {
+                  "column": "ville"
                 }
               },
               "namespaceId": "public",
@@ -1710,6 +1723,14 @@
                   "typeParams": {
                     "length": 60
                   }
+                },
+                "ville": {
+                  "codecId": "sql/varchar@1",
+                  "nativeType": "character varying",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
                 }
               },
               "control": "external",
@@ -1791,7 +1812,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "15e92789f299943a0b8122ab3c04b8e44a6ddfd3a3f174acb249f1f16a6367f6"
+    "storageHash": "e1332b73c7799eb7620b643aef3a6e2208461847483ef28bcf2cc3c5428c3d1f"
   },
   "execution": {
     "executionHash": "627beaa08b0349bbb5a3e3aafbab0e3e8476071646fd4626fef2b6f989842c8a",
