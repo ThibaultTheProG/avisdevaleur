@@ -7,6 +7,7 @@ import type { AvisDraft } from '../calcul/types.ts';
 import {
   arrondiMillier,
   donneesDocument,
+  lieuEtablissement,
   rsacAffichable,
   type EntreeDocument,
 } from './document.ts';
@@ -67,6 +68,39 @@ describe('donneesDocument — document client (ecran 8)', () => {
     assert.equal(doc.etabliLe, "Établi le 23 août 2026 aux Sables-d'Olonne");
     assert.equal(doc.signature, "Fait aux Sables-d'Olonne, le 23/08/2026");
   });
+
+  it('établi dans la ville du conseiller quand elle est connue', () => {
+    const autre = donneesDocument({
+      ...ENTREE,
+      conseiller: { ...ENTREE.conseiller, ville: 'Nantes' },
+    });
+    assert.equal(autre.etabliLe, 'Établi le 23 août 2026 à Nantes');
+    assert.equal(autre.signature, 'Fait à Nantes, le 23/08/2026');
+  });
+});
+
+describe('lieuEtablissement', () => {
+  it('contracte le et les, garde la et l', () => {
+    assert.equal(lieuEtablissement('Nantes'), 'à Nantes');
+    assert.equal(lieuEtablissement('Le Conquet'), 'au Conquet');
+    assert.equal(lieuEtablissement("Les Sables-d'Olonne"), "aux Sables-d'Olonne");
+    assert.equal(lieuEtablissement('LES PONTS-DE-CÉ'), 'aux PONTS-DE-CÉ');
+    assert.equal(lieuEtablissement('La Roche-Maurice'), 'à La Roche-Maurice');
+    assert.equal(lieuEtablissement("L'Île-d'Yeu"), "à L'Île-d'Yeu");
+    // Un nom qui commence par « Le » sans être un article.
+    assert.equal(lieuEtablissement('Leers'), 'à Leers');
+  });
+
+  it('sans ville, le lieu de l agence', () => {
+    for (const v of [null, undefined, '', '   ']) {
+      assert.equal(lieuEtablissement(v), "aux Sables-d'Olonne");
+    }
+    assert.equal(lieuEtablissement('  Saint-Jean-de-Monts '), 'à Saint-Jean-de-Monts');
+  });
+});
+
+describe('donneesDocument — suite', () => {
+  const doc = donneesDocument(ENTREE);
 
   it('valeur intrinsèque retenue = valeur figee, arrondie au millier', () => {
     // L'accord avec calculerAvis tient toujours, à l'arrondi de présentation près.

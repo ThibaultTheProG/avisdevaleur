@@ -33,7 +33,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'15e92789f299943a0b8122ab3c04b8e44a6ddfd3a3f174acb249f1f16a6367f6'>;
+  StorageHashBase<'e1332b73c7799eb7620b643aef3a6e2208461847483ef28bcf2cc3c5428c3d1f'>;
 export type ExecutionHash =
   ExecutionHashBase<'627beaa08b0349bbb5a3e3aafbab0e3e8476071646fd4626fef2b6f989842c8a'>;
 export type ProfileHash =
@@ -317,6 +317,7 @@ export type FieldOutputTypes = {
       readonly actif: CodecTypes['pg/bool@1']['output'];
       readonly motDePasse: Char<60> | null;
       readonly siren: Varchar<255> | null;
+      readonly ville: Varchar<255> | null;
     };
   };
 };
@@ -398,6 +399,7 @@ export type FieldInputTypes = {
       readonly actif: CodecTypes['pg/bool@1']['input'];
       readonly motDePasse: CodecTypes['sql/char@1']['input'] | null;
       readonly siren: CodecTypes['sql/varchar@1']['input'] | null;
+      readonly ville: CodecTypes['sql/varchar@1']['input'] | null;
     };
   };
 };
@@ -479,6 +481,7 @@ export type StorageColumnTypes = {
       readonly role: Varchar<50> | null;
       readonly siren: Varchar<255> | null;
       readonly telephone: Varchar<60> | null;
+      readonly ville: Varchar<255> | null;
     };
   };
 };
@@ -560,6 +563,7 @@ export type StorageColumnInputTypes = {
       readonly role: CodecTypes['sql/varchar@1']['input'] | null;
       readonly siren: CodecTypes['sql/varchar@1']['input'] | null;
       readonly telephone: CodecTypes['sql/varchar@1']['input'] | null;
+      readonly ville: CodecTypes['sql/varchar@1']['input'] | null;
     };
   };
 };
@@ -1093,6 +1097,12 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly length: 60 };
                 };
                 readonly siren: {
+                  readonly nativeType: 'character varying';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly length: 255 };
+                };
+                readonly ville: {
                   readonly nativeType: 'character varying';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: true;
@@ -1674,6 +1684,14 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly length: 255 };
                 };
               };
+              readonly ville: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 255 };
+                };
+              };
             };
             readonly relations: Record<string, never>;
             readonly storage: {
@@ -1691,6 +1709,7 @@ type ContractBase = Omit<
                 readonly actif: { readonly column: 'actif' };
                 readonly motDePasse: { readonly column: 'motDePasse' };
                 readonly siren: { readonly column: 'siren' };
+                readonly ville: { readonly column: 'ville' };
               };
             };
           };

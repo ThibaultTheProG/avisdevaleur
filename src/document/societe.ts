@@ -16,7 +16,11 @@ export const SOCIETE = {
   adresse: "207 ter rue du Dr Charcot, 85100 Les Sables-d'Olonne",
   contact: 'contact@youlive-immobilier.fr · www.youlive-immobilier.fr',
 
-  /** Lieu d'établissement de l'avis (« Établi le … aux Sables-d'Olonne »). */
+  /**
+   * Lieu d'établissement **par défaut** (« Établi le … aux Sables-d'Olonne ») :
+   * le document imprime la ville du conseiller quand elle est connue, et
+   * celle-ci seulement à défaut. Voir `lieuEtablissement` dans `document.ts`.
+   */
   lieu: "aux Sables-d'Olonne",
 
   /**

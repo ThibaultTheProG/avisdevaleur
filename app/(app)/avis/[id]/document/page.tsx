@@ -44,6 +44,8 @@ export default async function PageDocument({
       email: conseiller.email,
       // RSAC : `utilisateurs.siren`, texte libre, imprimé tel quel.
       siren: conseiller.siren,
+      // Ville Apimo du conseiller ; absente → Les Sables-d'Olonne.
+      ville: conseiller.ville,
     },
   });
 

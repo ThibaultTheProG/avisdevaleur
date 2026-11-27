@@ -73,6 +73,7 @@ namespace public {
     actif      Boolean      @default(true)
     motDePasse Char(60)?
     siren      VarChar(255)?
+    ville      VarChar(255)?
 
     // Index unique, et non contrainte unique : c'est ainsi qu'il existe en base.
     @@index([idapimo], map: "idapimo_unique", unique: true)
